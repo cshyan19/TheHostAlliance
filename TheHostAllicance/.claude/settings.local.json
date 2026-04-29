@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build:*)",
+      "Bash(dotnet run:*)",
+      "Bash(curl:*)",
+      "Bash(taskkill //F //IM \"dotnet.exe\")",
+      "Bash(netstat -ano)"
+    ]
+  }
+}

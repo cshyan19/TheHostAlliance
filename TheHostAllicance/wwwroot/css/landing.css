@@ -1,0 +1,801 @@
+/* ============================================
+   THE HOST ALLIANCE — OTA Landing Page
+   ============================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.ota-page {
+    min-height: 100vh;
+    background: #FDFDFD;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.ota-page ::selection {
+    background: #e0e7ff;
+}
+
+/* --- Navigation --- */
+.ota-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 2rem 0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ota-nav--scrolled {
+    padding: 1rem 0;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.7);
+    border-bottom: 1px solid #f1f5f9;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.ota-nav__inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ota-nav__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.ota-nav__brand:hover .ota-nav__logo {
+    transform: rotate(15deg);
+}
+
+.ota-nav__logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #4f46e5;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(79,70,229,0.3);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ota-nav__title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+
+.ota-nav__links {
+    display: none;
+    align-items: center;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .ota-nav__links { display: flex; }
+}
+
+.ota-nav__link {
+    background: none;
+    border: none;
+    font-size: 0.6875rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.ota-nav__link:hover { color: #4f46e5; }
+
+.ota-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ota-nav__signin {
+    padding: 0.625rem 1.5rem;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    font-size: 0.625rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+}
+
+.ota-nav__signin:hover { transform: scale(1.05); }
+.ota-nav__signin:active { transform: scale(0.95); }
+
+/* --- Hero --- */
+.ota-hero {
+    position: relative;
+    padding: 12rem 2rem 8rem;
+    overflow: hidden;
+}
+
+.ota-hero__glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75rem;
+    height: 37.5rem;
+    background: linear-gradient(to bottom, rgba(224,231,255,0.5), transparent);
+    filter: blur(120px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.ota-hero__content {
+    max-width: 64rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ota-hero__heading {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    animation: fadeUp 0.8s ease-out;
+}
+
+.ota-hero__accent { color: #4f46e5; }
+
+.ota-hero__subtitle {
+    margin-top: 2rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #94a3b8;
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeUp 0.8s ease-out 0.1s backwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Search Console --- */
+.ota-search {
+    margin-top: 3rem;
+    background: white;
+    padding: 0.75rem;
+    border-radius: 3rem;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.1);
+    border: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeUp 0.8s ease-out 0.2s backwards;
+}
+
+@media (min-width: 768px) {
+    .ota-search {
+        flex-direction: row;
+    }
+}
+
+.ota-search__field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    width: 100%;
+}
+
+.ota-search__field--border {
+    border-right: none;
+}
+
+@media (min-width: 768px) {
+    .ota-search__field--border {
+        border-right: 1px solid #f8fafc;
+    }
+}
+
+.ota-search__icon { flex-shrink: 0; }
+.ota-search__icon--indigo { color: #4f46e5; }
+.ota-search__icon--emerald { color: #10b981; }
+.ota-search__icon--rose { color: #f43f5e; }
+
+.ota-search__input-wrap { text-align: left; flex: 1; }
+
+.ota-search__label {
+    display: block;
+    font-size: 0.5625rem;
+    font-weight: 900;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.ota-search__input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 0.875rem;
+    font-weight: 900;
+    color: #0f172a;
+    width: 100%;
+}
+
+.ota-search__input::placeholder { color: #cbd5e1; }
+
+.ota-search__placeholder-text {
+    font-size: 0.875rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.ota-search__btn {
+    width: 100%;
+    height: 4rem;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    transition: all 0.2s;
+}
+
+@media (min-width: 768px) {
+    .ota-search__btn {
+        width: 4rem;
+        flex-shrink: 0;
+    }
+}
+
+.ota-search__btn:hover { transform: scale(1.02); }
+.ota-search__btn:active { transform: scale(0.95); }
+
+/* --- Categories --- */
+.ota-categories {
+    padding: 0 2rem 3rem;
+    position: sticky;
+    top: 6rem;
+    z-index: 40;
+    background: linear-gradient(to bottom, #FDFDFD 70%, transparent);
+}
+
+.ota-categories__inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.ota-categories__inner::-webkit-scrollbar { display: none; }
+
+.ota-categories__chips {
+    display: flex;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.ota-chip {
+    padding: 0.75rem 2rem;
+    border-radius: 1rem;
+    white-space: nowrap;
+    font-size: 0.625rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    border: 1px solid #f1f5f9;
+    background: white;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.ota-chip--active {
+    background: #4f46e5;
+    color: white;
+    border-color: #4f46e5;
+    box-shadow: 0 10px 15px -3px rgba(79,70,229,0.3);
+}
+
+.ota-chip:not(.ota-chip--active):hover {
+    border-color: #c7d2fe;
+    color: #4f46e5;
+}
+
+.ota-categories__filter {
+    margin-left: auto;
+    padding: 0.75rem;
+    background: white;
+    border: 1px solid #f1f5f9;
+    border-radius: 1rem;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.3s;
+    flex-shrink: 0;
+}
+
+.ota-categories__filter:hover { color: #4f46e5; }
+
+/* --- Discovery Grid --- */
+.ota-grid-section {
+    padding: 0 2rem 8rem;
+}
+
+.ota-grid {
+    max-width: 80rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+    .ota-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .ota-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.ota-card {
+    cursor: pointer;
+    animation: fadeUp 0.6s ease-out backwards;
+}
+
+.ota-card:nth-child(2) { animation-delay: 0.1s; }
+.ota-card:nth-child(3) { animation-delay: 0.2s; }
+
+.ota-card__image-wrap {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 2.5rem;
+    background: #f1f5f9;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.7s;
+}
+
+.ota-card:hover .ota-card__image-wrap {
+    box-shadow: 0 40px 100px rgba(0,0,0,0.15);
+}
+
+.ota-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s ease-out;
+}
+
+.ota-card:hover .ota-card__image {
+    transform: scale(1.1);
+}
+
+.ota-card__fav {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.ota-card__fav:hover {
+    background: #f43f5e;
+    border-color: #f43f5e;
+}
+
+.ota-card__tags {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.ota-card__tag {
+    padding: 0.375rem 0.75rem;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: white;
+    border-radius: 0.5rem;
+    font-size: 0.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.ota-card__body {
+    padding: 0 0.5rem;
+}
+
+.ota-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.ota-card__title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.ota-card__location {
+    font-size: 0.625rem;
+    font-weight: 900;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.ota-card__location svg { color: #4f46e5; }
+
+.ota-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 900;
+    color: #0f172a;
+    flex-shrink: 0;
+}
+
+.ota-card__footer {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ota-card__price {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.ota-card__per-night {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-left: 0.25rem;
+}
+
+.ota-card__arrow {
+    width: 3rem;
+    height: 3rem;
+    background: white;
+    border: 1px solid #f1f5f9;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.ota-card:hover .ota-card__arrow {
+    background: #4f46e5;
+    color: white;
+    border-color: #4f46e5;
+}
+
+.ota-grid-section__cta {
+    margin-top: 5rem;
+    text-align: center;
+}
+
+.ota-btn-outline {
+    padding: 1.25rem 3rem;
+    background: white;
+    border: 2px solid #0f172a;
+    color: #0f172a;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.ota-btn-outline:hover {
+    background: #0f172a;
+    color: white;
+}
+
+.ota-btn-outline:active { transform: scale(0.95); }
+
+/* --- Why The Alliance --- */
+.ota-why {
+    background: #0f172a;
+    padding: 8rem 2rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.ota-why__glow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 37.5rem;
+    height: 37.5rem;
+    background: rgba(79,70,229,0.1);
+    filter: blur(150px);
+    pointer-events: none;
+}
+
+.ota-why__inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .ota-why__inner { grid-template-columns: 1fr 1fr; gap: 6rem; }
+}
+
+.ota-why__left { }
+
+.ota-why__heading {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.15;
+}
+
+.ota-why__accent { color: #818cf8; }
+
+.ota-why__features {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.ota-feature {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.ota-feature__icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #818cf8;
+    transition: all 0.5s;
+}
+
+.ota-feature:hover .ota-feature__icon {
+    transform: scale(1.1);
+    background: #4f46e5;
+    color: white;
+}
+
+.ota-feature__title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+.ota-feature__desc {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Why - Image */
+.ota-why__right { position: relative; }
+
+.ota-why__image-frame {
+    aspect-ratio: 1;
+    background: linear-gradient(to top right, rgba(79,70,229,0.4), transparent);
+    border-radius: 3rem;
+    padding: 4px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+}
+
+.ota-why__image-inner {
+    width: 100%;
+    height: 100%;
+    background: #020617;
+    border-radius: 2.8rem;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ota-why__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    filter: grayscale(100%);
+    transition: all 1s;
+}
+
+.ota-why__image-inner:hover .ota-why__image {
+    filter: grayscale(0%);
+}
+
+.ota-why__image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #020617, transparent);
+}
+
+.ota-why__image-text {
+    position: absolute;
+    bottom: 3rem;
+    left: 3rem;
+}
+
+.ota-why__image-heading {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+}
+
+.ota-why__image-link {
+    margin-top: 1.5rem;
+    background: none;
+    border: none;
+    color: #818cf8;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+    font-size: 0.875rem;
+}
+
+.ota-why__image-link:hover { color: white; }
+
+/* --- Footer --- */
+.ota-footer {
+    padding: 6rem 2rem;
+    background: #FDFDFD;
+    border-top: 1px solid #f1f5f9;
+}
+
+.ota-footer__inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .ota-footer__inner {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.ota-footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ota-footer__logo {
+    width: 2rem;
+    height: 2rem;
+    background: #4f46e5;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.ota-footer__title {
+    font-size: 0.875rem;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+
+.ota-footer__copy {
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.ota-footer__links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.ota-footer__links button {
+    background: none;
+    border: none;
+    font-size: 0.625rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.ota-footer__links button:hover { color: #4f46e5; }
+
+/* --- Utilities --- */
+.landing-root {
+    min-height: 100vh;
+}

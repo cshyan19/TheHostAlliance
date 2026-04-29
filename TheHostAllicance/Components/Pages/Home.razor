@@ -1,0 +1,307 @@
+@page "/"
+
+<PageTitle>The Host Alliance - Live in the Future of Travel</PageTitle>
+
+<div class="ota-page">
+
+    <!-- Navigation -->
+    <nav class="ota-nav @(isScrolled ? "ota-nav--scrolled" : "")">
+        <div class="ota-nav__inner">
+            <div class="ota-nav__brand">
+                <div class="ota-nav__logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                </div>
+                <h1 class="ota-nav__title">The Host Alliance</h1>
+            </div>
+            <div class="ota-nav__links">
+                <button class="ota-nav__link">Destinations</button>
+                <button class="ota-nav__link">Curated Stays</button>
+                <button class="ota-nav__link">Exclusive Benefits</button>
+            </div>
+            <div class="ota-nav__actions">
+                <button class="ota-nav__signin">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="ota-hero">
+        <div class="ota-hero__glow"></div>
+        <div class="ota-hero__content">
+            <h2 class="ota-hero__heading">
+                Live in the <br /> <span class="ota-hero__accent">Future</span> of Travel.
+            </h2>
+            <p class="ota-hero__subtitle">
+                Discover STR and Hotel units curated by professional hosts. Seamless, secure, and purely elegant.
+            </p>
+
+            <!-- Search Console -->
+            <div class="ota-search">
+                <div class="ota-search__field ota-search__field--border">
+                    <div class="ota-search__icon ota-search__icon--indigo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div class="ota-search__input-wrap">
+                        <label class="ota-search__label">Location</label>
+                        <input type="text" class="ota-search__input" placeholder="Where are we going?" @bind="searchLocation" />
+                    </div>
+                </div>
+                <div class="ota-search__field ota-search__field--border">
+                    <div class="ota-search__icon ota-search__icon--emerald">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                    </div>
+                    <div class="ota-search__input-wrap">
+                        <label class="ota-search__label">Dates</label>
+                        <span class="ota-search__placeholder-text">Add dates</span>
+                    </div>
+                </div>
+                <div class="ota-search__field">
+                    <div class="ota-search__icon ota-search__icon--rose">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="ota-search__input-wrap">
+                        <label class="ota-search__label">Guests</label>
+                        <span class="ota-search__placeholder-text">Add guests</span>
+                    </div>
+                </div>
+                <button class="ota-search__btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="ota-categories">
+        <div class="ota-categories__inner">
+            <div class="ota-categories__chips">
+                @foreach (var cat in categories)
+                {
+                    <button class="ota-chip @(activeCategory == cat ? "ota-chip--active" : "")" @onclick="() => activeCategory = cat">
+                        @cat
+                    </button>
+                }
+            </div>
+            <button class="ota-categories__filter">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Discovery Grid -->
+    <section class="ota-grid-section">
+        <div class="ota-grid">
+            @if (isLoading)
+            {
+                @for (int i = 0; i < 3; i++)
+                {
+                    <div class="ota-card">
+                        <div class="ota-card__image-wrap" style="background:#f1f5f9;display:flex;align-items:center;justify-content:center;">
+                            <p style="font-size:0.625rem;font-weight:900;color:#cbd5e1;text-transform:uppercase;letter-spacing:0.15em;">Loading...</p>
+                        </div>
+                    </div>
+                }
+            }
+            else if (units.Count == 0)
+            {
+                <div style="grid-column:1/-1;text-align:center;padding:4rem;">
+                    <p style="font-size:0.75rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">No properties available at this time.</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var unit in units)
+                {
+                    <div class="ota-card" @onclick="() => HandleCardClick(unit.Id)">
+                        <div class="ota-card__image-wrap">
+                            @if (!string.IsNullOrEmpty(unit.CoverPhotoUrl))
+                            {
+                                <img src="@unit.CoverPhotoUrl" alt="@unit.Title" class="ota-card__image" loading="lazy" />
+                            }
+                            else
+                            {
+                                <div style="width:100%;height:100%;background:linear-gradient(135deg,#e0e7ff,#c7d2fe);display:flex;align-items:center;justify-content:center;">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                                </div>
+                            }
+                            <button class="ota-card__fav" @onclick:stopPropagation="true" @onclick="() => ToggleFavorite(unit.Id)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="@(favorites.Contains(unit.Id) ? "currentColor" : "none")" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                            </button>
+                            <div class="ota-card__tags">
+                                @foreach (var facility in unit.Facilities.Take(2))
+                                {
+                                    <span class="ota-card__tag">@facility</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="ota-card__body">
+                            <div class="ota-card__header">
+                                <div>
+                                    <h4 class="ota-card__title">@unit.Title</h4>
+                                    <p class="ota-card__location">
+                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        @unit.City@(unit.Country != null ? $", {unit.Country}" : "")
+                                    </p>
+                                </div>
+                                <div class="ota-card__rating">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                                    <span style="color:#94a3b8;">@unit.Bedrooms bd</span>
+                                </div>
+                            </div>
+                            <div class="ota-card__footer">
+                                <div>
+                                    <span class="ota-card__price">MYR @unit.BasePrice.ToString("N0")</span>
+                                    <span class="ota-card__per-night">/ night</span>
+                                </div>
+                                <button class="ota-card__arrow">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <div class="ota-grid-section__cta">
+            <button class="ota-btn-outline">Discover All Modules</button>
+        </div>
+    </section>
+
+    <!-- Why The Alliance -->
+    <section class="ota-why">
+        <div class="ota-why__glow"></div>
+        <div class="ota-why__inner">
+            <div class="ota-why__left">
+                <h3 class="ota-why__heading">
+                    Better than any <br /> <span class="ota-why__accent">Platform</span> before.
+                </h3>
+                <div class="ota-why__features">
+                    <div class="ota-feature">
+                        <div class="ota-feature__icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="ota-feature__title">Curated Excellence</h4>
+                            <p class="ota-feature__desc">Every unit is hand-verified by our Alliance Nodes for ultimate performance.</p>
+                        </div>
+                    </div>
+                    <div class="ota-feature">
+                        <div class="ota-feature__icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="ota-feature__title">Immutable Trust</h4>
+                            <p class="ota-feature__desc">Secured transactions powered by SedgeOS governance protocols.</p>
+                        </div>
+                    </div>
+                    <div class="ota-feature">
+                        <div class="ota-feature__icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="ota-feature__title">Elite Simplicity</h4>
+                            <p class="ota-feature__desc">Intuitive enough for anyone, powerful enough for everyone.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ota-why__right">
+                <div class="ota-why__image-frame">
+                    <div class="ota-why__image-inner">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=800" class="ota-why__image" alt="Elite Stays" />
+                        <div class="ota-why__image-overlay"></div>
+                        <div class="ota-why__image-text">
+                            <p class="ota-why__image-heading">Join the <br /> Alliance.</p>
+                            <button class="ota-why__image-link">
+                                Explore Network
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="ota-footer">
+        <div class="ota-footer__inner">
+            <div class="ota-footer__brand">
+                <div class="ota-footer__logo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                </div>
+                <span class="ota-footer__title">The Host Alliance</span>
+            </div>
+            <p class="ota-footer__copy">
+                &copy; 2026 SedgeOS v4.6 &bull; Powered by Discovery Nodes
+            </p>
+            <div class="ota-footer__links">
+                <button>Privacy</button>
+                <button>Terms</button>
+                <button>Alliance Portal</button>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+@code {
+    private string searchLocation = "";
+    private string activeCategory = "All Nodes";
+    private bool isScrolled = false;
+    private bool isLoading = true;
+    private HashSet<Guid> favorites = new();
+    private List<UnitSummaryDto> units = new();
+
+    private string[] categories = new[]
+    {
+        "All Nodes", "Sky Suites", "Heritage Vibes", "Eco Retreats", "Oceanfront", "Boutique Hotels"
+    };
+
+    [Inject] private MarketplaceApiClient Api { get; set; } = default!;
+    [Inject] private IJSRuntime JS { get; set; } = default!;
+
+    private DotNetObjectReference<Home>? objRef;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        units = await Api.GetUnitsAsync();
+        isLoading = false;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            objRef = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("registerScrollListener", objRef);
+        }
+    }
+
+    [JSInvokable]
+    public void OnScroll(bool scrolled)
+    {
+        if (isScrolled != scrolled)
+        {
+            isScrolled = scrolled;
+            StateHasChanged();
+        }
+    }
+
+    private void HandleCardClick(Guid id)
+    {
+        // Future: NavigationManager.NavigateTo($"/unit/{id}");
+    }
+
+    private void ToggleFavorite(Guid id)
+    {
+        if (!favorites.Add(id))
+            favorites.Remove(id);
+    }
+
+    public void Dispose()
+    {
+        objRef?.Dispose();
+    }
+}
