@@ -30,7 +30,7 @@ public class MarketplaceApiClient
             if (!string.IsNullOrWhiteSpace(unitSearch)) query.Add($"unitSearch={Uri.EscapeDataString(unitSearch)}");
 
             var qs = query.Count > 0 ? "?" + string.Join("&", query) : "";
-            var url = $"/api/public/marketplace/{_publicId}/availability{qs}";
+            var url = $"/api/public/marketplace/{_publicId}/alliance-units{qs}";
 
             var response = await _http.GetFromJsonAsync<ApiResponse<MarketplaceAvailabilityResponse>>(url);
             return response?.Success == true ? response.Data : null;
