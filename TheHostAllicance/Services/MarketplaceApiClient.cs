@@ -6,31 +6,34 @@ namespace TheHostAllicance.Services;
 public class MarketplaceApiClient
 {
     private readonly HttpClient _http;
+    private string _publicId = "";
 
     public MarketplaceApiClient(HttpClient http)
     {
         _http = http;
     }
 
-    public async Task<List<UnitSummaryDto>> GetUnitsAsync()
-    {
-        try
-        {
-            return await _http.GetFromJsonAsync<List<UnitSummaryDto>>(
-                "/api/marketplace/units") ?? [];
-        }
-        catch
-        {
-            return [];
-        }
-    }
+    public void SetPublicId(string publicId) => _publicId = publicId;
 
-    public async Task<UnitDetailDto?> GetUnitAsync(Guid id)
+    /// <summary>
+    /// Search available units by city and date range.
+    /// </summary>
+    public async Task<MarketplaceAvailabilityResponse?> SearchAvailabilityAsync(
+        DateTime? from = null, DateTime? to = null, string? city = null, string? unitSearch = null)
     {
         try
         {
-            return await _http.GetFromJsonAsync<UnitDetailDto>(
-                $"/api/marketplace/units/{id}");
+            var query = new List<string>();
+            if (from.HasValue) query.Add($"from={from.Value:yyyy-MM-dd}");
+            if (to.HasValue) query.Add($"to={to.Value:yyyy-MM-dd}");
+            if (!string.IsNullOrWhiteSpace(city)) query.Add($"city={Uri.EscapeDataString(city)}");
+            if (!string.IsNullOrWhiteSpace(unitSearch)) query.Add($"unitSearch={Uri.EscapeDataString(unitSearch)}");
+
+            var qs = query.Count > 0 ? "?" + string.Join("&", query) : "";
+            var url = $"/api/public/marketplace/{_publicId}/availability{qs}";
+
+            var response = await _http.GetFromJsonAsync<ApiResponse<MarketplaceAvailabilityResponse>>(url);
+            return response?.Success == true ? response.Data : null;
         }
         catch
         {
@@ -38,13 +41,16 @@ public class MarketplaceApiClient
         }
     }
 
-    public async Task<List<AvailabilityDayDto>> GetAvailabilityAsync(
-        Guid unitId, DateTime from, DateTime to)
+    /// <summary>
+    /// Get list of cities for the dropdown filter.
+    /// </summary>
+    public async Task<List<string>> GetCitiesAsync()
     {
         try
         {
-            var url = $"/api/marketplace/units/{unitId}/availability?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}";
-            return await _http.GetFromJsonAsync<List<AvailabilityDayDto>>(url) ?? [];
+            var url = $"/api/public/marketplace/{_publicId}/cities";
+            var response = await _http.GetFromJsonAsync<ApiResponse<List<string>>>(url);
+            return response?.Success == true ? response.Data ?? [] : [];
         }
         catch
         {
@@ -52,13 +58,20 @@ public class MarketplaceApiClient
         }
     }
 
-    public async Task<BookingConfirmationDto?> CreateBookingAsync(CreateBookingRequest request)
+    /// <summary>
+    /// Checkout — creates booking + gets payment URL.
+    /// </summary>
+    public async Task<MarketplaceCheckoutResponse?> CheckoutAsync(MarketplaceCheckoutRequest request)
     {
         try
         {
-            var response = await _http.PostAsJsonAsync("/api/marketplace/bookings", request);
+            var url = $"/api/public/marketplace/{_publicId}/checkout";
+            var response = await _http.PostAsJsonAsync(url, request);
             if (response.IsSuccessStatusCode)
-                return await response.Content.ReadFromJsonAsync<BookingConfirmationDto>();
+            {
+                var result = await response.Content.ReadFromJsonAsync<ApiResponse<MarketplaceCheckoutResponse>>();
+                return result?.Success == true ? result.Data : null;
+            }
             return null;
         }
         catch

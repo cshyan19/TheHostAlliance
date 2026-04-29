@@ -1,54 +1,53 @@
 namespace TheHostAllicance.Models;
 
-public record UnitSummaryDto(
-    Guid Id,
-    string Title,
-    string? City,
-    string? Country,
-    decimal BasePrice,
-    string? CoverPhotoUrl,
-    int Bedrooms,
-    int Bathrooms,
-    string? RoomKind,
-    List<string> Facilities);
+// ===== API Response Wrapper (mirrors SEdgeOS ApiResponse<T>) =====
+public class ApiResponse<T>
+{
+    public bool Success { get; set; }
+    public string? Message { get; set; }
+    public T? Data { get; set; }
+}
 
-public record UnitDetailDto(
-    Guid Id,
-    string Title,
-    string? Description,
-    string? Address,
-    string? City,
-    string? Country,
-    decimal MinPrice,
-    decimal BasePrice,
-    decimal MaxPrice,
-    int Bedrooms,
-    int Bathrooms,
-    int OccAdults,
-    int OccChildren,
-    int OccInfants,
-    string? RoomKind,
-    List<PhotoDto> Photos,
-    List<string> Facilities);
+// ===== Availability Search Response =====
+public class MarketplaceAvailabilityResponse
+{
+    public int CompanyId { get; set; }
+    public string CompanyName { get; set; } = "";
+    public DateTime CheckIn { get; set; }
+    public DateTime CheckOut { get; set; }
+    public List<MarketplaceAvailableUnitDto> Units { get; set; } = new();
+}
 
-public record PhotoDto(string Url, int Position, string? Description);
+public class MarketplaceAvailableUnitDto
+{
+    public int UnitId { get; set; }
+    public string UnitTitle { get; set; } = "";
+    public string PropertyName { get; set; } = "";
+    public string City { get; set; } = "";
+    public int Nights { get; set; }
+    public decimal NightlyRate { get; set; }
+    public decimal TotalAmount { get; set; }
+    public string PhotoUrl { get; set; } = "";
+}
 
-public record AvailabilityDayDto(DateTime Date, int Available);
+// ===== Checkout Request =====
+public class MarketplaceCheckoutRequest
+{
+    public int UnitId { get; set; }
+    public DateTime CheckInDate { get; set; }
+    public DateTime CheckOutDate { get; set; }
+    public int Adults { get; set; } = 1;
+    public string GuestName { get; set; } = "";
+    public string Email { get; set; } = "";
+    public string? Phone { get; set; }
+}
 
-public record CreateBookingRequest(
-    Guid UnitId,
-    string GuestName,
-    string GuestEmail,
-    string? GuestPhone,
-    DateTime CheckIn,
-    DateTime CheckOut);
-
-public record BookingConfirmationDto(
-    Guid BookingId,
-    string UnitTitle,
-    DateTime CheckIn,
-    DateTime CheckOut,
-    int Nights,
-    decimal PricePerNight,
-    decimal TotalAmount,
-    string Status);
+// ===== Checkout Response =====
+public class MarketplaceCheckoutResponse
+{
+    public int BookingId { get; set; }
+    public string BookingNo { get; set; } = "";
+    public decimal TotalAmount { get; set; }
+    public string PaymentUrl { get; set; } = "";
+    public string TransactionNumber { get; set; } = "";
+}
