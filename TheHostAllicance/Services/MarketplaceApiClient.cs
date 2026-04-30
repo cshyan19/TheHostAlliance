@@ -15,6 +15,13 @@ public class MarketplaceApiClient
 
     public void SetPublicId(string publicId) => _publicId = publicId;
 
+    public void SetApiKey(string apiKey)
+    {
+        _http.DefaultRequestHeaders.Remove("X-THA-Api-Key");
+        if (!string.IsNullOrEmpty(apiKey))
+            _http.DefaultRequestHeaders.Add("X-THA-Api-Key", apiKey);
+    }
+
     /// <summary>
     /// Search available units by city and date range.
     /// </summary>

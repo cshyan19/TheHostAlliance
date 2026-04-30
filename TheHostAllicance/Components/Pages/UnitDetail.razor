@@ -1,0 +1,180 @@
+@page "/unit/{UnitId:int}"
+@rendermode InteractiveServer
+
+<PageTitle>@unit?.UnitTitle - The Host Alliance</PageTitle>
+
+<div class="ota-page" style="padding-top:6rem;">
+
+    <!-- Back Nav -->
+    <nav class="ota-nav ota-nav--scrolled">
+        <div class="ota-nav__inner">
+            <div class="ota-nav__brand" @onclick='() => Nav.NavigateTo("/")' style="cursor:pointer;">
+                <div class="ota-nav__logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+                </div>
+                <h1 class="ota-nav__title">The Host Alliance</h1>
+            </div>
+            <div class="ota-nav__actions">
+                <button class="ota-nav__signin" @onclick='() => Nav.NavigateTo("/")'>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:4px;"><path d="m15 18-6-6 6-6"/></svg>
+                    Back
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    @if (unit == null)
+    {
+        <div style="text-align:center;padding:8rem 2rem;">
+            <p style="font-size:0.75rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Unit not found.</p>
+        </div>
+    }
+    else
+    {
+        <div style="max-width:80rem;margin:0 auto;padding:2rem;">
+            <div style="display:grid;grid-template-columns:1fr;gap:3rem;">
+
+                <!-- Hero Image -->
+                <div style="position:relative;aspect-ratio:21/9;border-radius:2.5rem;overflow:hidden;background:#f1f5f9;">
+                    @if (!string.IsNullOrEmpty(unit.PhotoUrl))
+                    {
+                        <img src="@unit.PhotoUrl" alt="@unit.UnitTitle" style="width:100%;height:100%;object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e0e7ff,#c7d2fe);">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.5"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+                        </div>
+                    }
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 400px;gap:3rem;">
+                    <!-- Left: Details -->
+                    <div style="space-y:2rem;">
+                        <div>
+                            <p style="font-size:0.625rem;font-weight:900;color:#4f46e5;text-transform:uppercase;letter-spacing:0.15em;">@unit.PropertyName</p>
+                            <h2 style="font-size:2.5rem;font-weight:900;color:#0f172a;letter-spacing:-0.03em;line-height:1.1;margin-top:0.5rem;">@unit.UnitTitle</h2>
+                            <p style="font-size:0.75rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;margin-top:0.75rem;display:flex;align-items:center;gap:0.25rem;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                @unit.City
+                            </p>
+                        </div>
+
+                        <div style="margin-top:2rem;padding:2rem;background:#f8fafc;border-radius:1.5rem;border:1px solid #f1f5f9;">
+                            <h3 style="font-size:0.625rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:1rem;">About this space</h3>
+                            <p style="font-size:0.875rem;color:#64748b;line-height:1.8;">
+                                Experience luxury in this thoughtfully designed unit at @unit.PropertyName. Located in the heart of @unit.City,
+                                featuring modern amenities, premium linens, and a fully equipped living space. Perfect for both business travelers
+                                and holiday seekers looking for a curated stay experience through The Host Alliance network.
+                            </p>
+                        </div>
+
+                        <div style="margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+                            <div style="padding:1.5rem;background:#f8fafc;border-radius:1rem;border:1px solid #f1f5f9;text-align:center;">
+                                <p style="font-size:0.5rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Check-in</p>
+                                <p style="font-size:1.25rem;font-weight:900;color:#0f172a;margin-top:0.25rem;">3:00 PM</p>
+                            </div>
+                            <div style="padding:1.5rem;background:#f8fafc;border-radius:1rem;border:1px solid #f1f5f9;text-align:center;">
+                                <p style="font-size:0.5rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Check-out</p>
+                                <p style="font-size:1.25rem;font-weight:900;color:#0f172a;margin-top:0.25rem;">12:00 PM</p>
+                            </div>
+                            <div style="padding:1.5rem;background:#f8fafc;border-radius:1rem;border:1px solid #f1f5f9;text-align:center;">
+                                <p style="font-size:0.5rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Max Guests</p>
+                                <p style="font-size:1.25rem;font-weight:900;color:#0f172a;margin-top:0.25rem;">4</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Booking Card -->
+                    <div style="position:sticky;top:6rem;height:fit-content;">
+                        <div style="background:white;border:1px solid #f1f5f9;border-radius:2rem;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.08);">
+                            <div style="display:flex;align-items:baseline;gap:0.5rem;margin-bottom:1.5rem;">
+                                <span style="font-size:2rem;font-weight:900;color:#0f172a;">MYR @unit.NightlyRate.ToString("N0")</span>
+                                <span style="font-size:0.75rem;font-weight:700;color:#94a3b8;">/ night</span>
+                            </div>
+
+                            <div style="border:1px solid #e2e8f0;border-radius:1rem;overflow:hidden;margin-bottom:1rem;">
+                                <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e2e8f0;">
+                                    <div style="padding:0.75rem 1rem;border-right:1px solid #e2e8f0;">
+                                        <label style="display:block;font-size:0.5rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Check-in</label>
+                                        <input type="date" @bind="checkIn" style="border:none;outline:none;font-size:0.75rem;font-weight:900;color:#0f172a;width:100%;background:transparent;" />
+                                    </div>
+                                    <div style="padding:0.75rem 1rem;">
+                                        <label style="display:block;font-size:0.5rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Check-out</label>
+                                        <input type="date" @bind="checkOut" style="border:none;outline:none;font-size:0.75rem;font-weight:900;color:#0f172a;width:100%;background:transparent;" />
+                                    </div>
+                                </div>
+                                <div style="padding:0.75rem 1rem;">
+                                    <label style="display:block;font-size:0.5rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Guests</label>
+                                    <select @bind="guests" style="border:none;outline:none;font-size:0.75rem;font-weight:900;color:#0f172a;width:100%;background:transparent;">
+                                        <option value="1">1 Guest</option>
+                                        <option value="2">2 Guests</option>
+                                        <option value="3">3 Guests</option>
+                                        <option value="4">4 Guests</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            @if (nights > 0)
+                            {
+                                <div style="margin-bottom:1.5rem;">
+                                    <div style="display:flex;justify-content:space-between;padding:0.5rem 0;font-size:0.75rem;">
+                                        <span style="color:#64748b;font-weight:600;">MYR @unit.NightlyRate.ToString("N0") x @nights night@(nights > 1 ? "s" : "")</span>
+                                        <span style="font-weight:900;color:#0f172a;">MYR @roomTotal.ToString("N2")</span>
+                                    </div>
+                                    <div style="display:flex;justify-content:space-between;padding:0.5rem 0;font-size:0.75rem;">
+                                        <span style="color:#64748b;font-weight:600;">Service fee (5%)</span>
+                                        <span style="font-weight:900;color:#0f172a;">MYR @serviceFee.ToString("N2")</span>
+                                    </div>
+                                    <div style="display:flex;justify-content:space-between;padding:0.5rem 0;font-size:0.75rem;">
+                                        <span style="color:#64748b;font-weight:600;">SST (8%)</span>
+                                        <span style="font-weight:900;color:#0f172a;">MYR @sst.ToString("N2")</span>
+                                    </div>
+                                    <div style="border-top:1px solid #f1f5f9;margin-top:0.5rem;padding-top:0.75rem;display:flex;justify-content:space-between;">
+                                        <span style="font-size:0.875rem;font-weight:900;color:#0f172a;">Total</span>
+                                        <span style="font-size:1.25rem;font-weight:900;color:#0f172a;">MYR @grandTotal.ToString("N2")</span>
+                                    </div>
+                                </div>
+                            }
+
+                            <button @onclick="ProceedToCheckout"
+                                    disabled="@(nights <= 0)"
+                                    style="width:100%;padding:1rem;background:@(nights > 0 ? "#4f46e5" : "#cbd5e1");color:white;border:none;border-radius:1rem;font-size:0.75rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;cursor:@(nights > 0 ? "pointer" : "not-allowed");transition:all 0.2s;">
+                                @(nights > 0 ? "Reserve Now" : "Select dates to book")
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public int UnitId { get; set; }
+    [Inject] private NavigationManager Nav { get; set; } = default!;
+
+    private MarketplaceAvailableUnitDto? unit;
+    private DateTime checkIn = DateTime.Today.AddDays(1);
+    private DateTime checkOut = DateTime.Today.AddDays(2);
+    private int guests = 2;
+
+    private int nights => Math.Max(0, (checkOut.Date - checkIn.Date).Days);
+    private decimal roomTotal => unit?.NightlyRate * nights ?? 0;
+    private decimal serviceFee => Math.Round(roomTotal * 0.05m, 2);
+    private decimal sst => Math.Round(roomTotal * 0.08m, 2);
+    private decimal grandTotal => roomTotal + serviceFee + sst;
+
+    protected override void OnInitialized()
+    {
+        // Find unit from mock data (same source as Home.razor)
+        var allUnits = MockData.GetMockUnits();
+        unit = allUnits.FirstOrDefault(u => u.UnitId == UnitId);
+    }
+
+    private void ProceedToCheckout()
+    {
+        if (nights > 0 && unit != null)
+            Nav.NavigateTo($"/checkout/{UnitId}?checkIn={checkIn:yyyy-MM-dd}&checkOut={checkOut:yyyy-MM-dd}&guests={guests}");
+    }
+}

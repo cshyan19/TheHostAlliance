@@ -1,0 +1,100 @@
+@page "/payment-result"
+@rendermode InteractiveServer
+
+<PageTitle>@(isSuccess ? "Booking Confirmed" : "Payment Failed") - The Host Alliance</PageTitle>
+
+<div class="ota-page" style="padding-top:6rem;">
+
+    <nav class="ota-nav ota-nav--scrolled">
+        <div class="ota-nav__inner">
+            <div class="ota-nav__brand" @onclick='() => Nav.NavigateTo("/")' style="cursor:pointer;">
+                <div class="ota-nav__logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+                </div>
+                <h1 class="ota-nav__title">The Host Alliance</h1>
+            </div>
+        </div>
+    </nav>
+
+    <div style="max-width:36rem;margin:0 auto;padding:4rem 2rem;text-align:center;">
+
+        @if (isSuccess)
+        {
+            <!-- Success State -->
+            <div style="width:5rem;height:5rem;background:#f0fdf4;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            </div>
+
+            <h2 style="font-size:2rem;font-weight:900;color:#0f172a;letter-spacing:-0.03em;">Booking Confirmed!</h2>
+            <p style="color:#64748b;margin-top:0.75rem;font-size:0.875rem;line-height:1.6;">
+                Your reservation has been confirmed. A confirmation email will be sent to your inbox shortly.
+            </p>
+
+            <div style="margin-top:2rem;padding:2rem;background:#f8fafc;border-radius:1.5rem;border:1px solid #f1f5f9;text-align:left;">
+                <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid #f1f5f9;">
+                    <span style="font-size:0.625rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Booking Reference</span>
+                    <span style="font-size:0.875rem;font-weight:900;color:#4f46e5;">@bookingNo</span>
+                </div>
+                @if (!string.IsNullOrEmpty(unitTitle))
+                {
+                    <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid #f1f5f9;">
+                        <span style="font-size:0.625rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Property</span>
+                        <span style="font-size:0.75rem;font-weight:900;color:#0f172a;">@unitTitle</span>
+                    </div>
+                }
+                @if (total > 0)
+                {
+                    <div style="display:flex;justify-content:space-between;padding:0.5rem 0;">
+                        <span style="font-size:0.625rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Amount Paid</span>
+                        <span style="font-size:1rem;font-weight:900;color:#16a34a;">MYR @total.ToString("N2")</span>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <!-- Failed State -->
+            <div style="width:5rem;height:5rem;background:#fef2f2;border-radius:9999px;display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+            </div>
+
+            <h2 style="font-size:2rem;font-weight:900;color:#0f172a;letter-spacing:-0.03em;">Payment Failed</h2>
+            <p style="color:#64748b;margin-top:0.75rem;font-size:0.875rem;line-height:1.6;">
+                We were unable to process your payment. Please try again or contact support.
+            </p>
+
+            @if (!string.IsNullOrEmpty(bookingNo))
+            {
+                <p style="margin-top:1rem;font-size:0.75rem;color:#94a3b8;">Reference: @bookingNo</p>
+            }
+        }
+
+        <div style="margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;">
+            <button @onclick='() => Nav.NavigateTo("/")'
+                    style="padding:1rem 2rem;background:#0f172a;color:white;border:none;border-radius:1rem;font-size:0.75rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;cursor:pointer;">
+                Back to Home
+            </button>
+            @if (!isSuccess)
+            {
+                <button @onclick="() => Nav.NavigateTo(Nav.Uri)"
+                        style="padding:1rem 2rem;background:white;color:#0f172a;border:2px solid #0f172a;border-radius:1rem;font-size:0.75rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;cursor:pointer;">
+                    Try Again
+                </button>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Inject] private NavigationManager Nav { get; set; } = default!;
+
+    [SupplyParameterFromQuery] public string? Status { get; set; }
+    [SupplyParameterFromQuery] public string? BookingNo { get; set; }
+    [SupplyParameterFromQuery] public string? UnitTitle { get; set; }
+    [SupplyParameterFromQuery] public string? Total { get; set; }
+
+    private bool isSuccess => Status?.Equals("success", StringComparison.OrdinalIgnoreCase) == true;
+    private string bookingNo => BookingNo ?? "N/A";
+    private string? unitTitle => UnitTitle;
+    private decimal total => decimal.TryParse(Total, out var t) ? t : 0;
+}

@@ -1,0 +1,238 @@
+@page "/checkout/{UnitId:int}"
+@rendermode InteractiveServer
+
+<PageTitle>Checkout - The Host Alliance</PageTitle>
+
+<div class="ota-page" style="padding-top:6rem;">
+
+    <nav class="ota-nav ota-nav--scrolled">
+        <div class="ota-nav__inner">
+            <div class="ota-nav__brand" @onclick='() => Nav.NavigateTo("/")' style="cursor:pointer;">
+                <div class="ota-nav__logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+                </div>
+                <h1 class="ota-nav__title">The Host Alliance</h1>
+            </div>
+            <div class="ota-nav__actions">
+                <button class="ota-nav__signin" @onclick='() => Nav.NavigateTo($"/unit/{UnitId}")'>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:4px;"><path d="m15 18-6-6 6-6"/></svg>
+                    Back
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div style="max-width:64rem;margin:0 auto;padding:2rem;">
+        <h2 style="font-size:2rem;font-weight:900;color:#0f172a;letter-spacing:-0.03em;margin-bottom:2rem;">Confirm & Pay</h2>
+
+        @if (unit == null)
+        {
+            <p style="color:#94a3b8;font-weight:900;text-transform:uppercase;font-size:0.75rem;">Unit not found.</p>
+        }
+        else
+        {
+            <div style="display:grid;grid-template-columns:1fr 380px;gap:3rem;">
+
+                <!-- Left: Guest Form -->
+                <div>
+                    <div style="background:white;border:1px solid #f1f5f9;border-radius:2rem;padding:2rem;">
+                        <h3 style="font-size:0.625rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:1.5rem;">Guest Information</h3>
+
+                        <div style="display:flex;flex-direction:column;gap:1rem;">
+                            <div>
+                                <label style="display:block;font-size:0.5625rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.25rem;">Full Name *</label>
+                                <input type="text" @bind="guestName" placeholder="John Doe" style="width:100%;padding:0.75rem 1rem;border:1px solid #e2e8f0;border-radius:0.75rem;font-size:0.875rem;font-weight:700;outline:none;transition:border 0.2s;" />
+                            </div>
+                            <div>
+                                <label style="display:block;font-size:0.5625rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.25rem;">Email Address *</label>
+                                <input type="email" @bind="guestEmail" placeholder="john@example.com" style="width:100%;padding:0.75rem 1rem;border:1px solid #e2e8f0;border-radius:0.75rem;font-size:0.875rem;font-weight:700;outline:none;" />
+                            </div>
+                            <div>
+                                <label style="display:block;font-size:0.5625rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.25rem;">Phone Number</label>
+                                <input type="tel" @bind="guestPhone" placeholder="+60 12-345 6789" style="width:100%;padding:0.75rem 1rem;border:1px solid #e2e8f0;border-radius:0.75rem;font-size:0.875rem;font-weight:700;outline:none;" />
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(errorMessage))
+                        {
+                            <div style="margin-top:1rem;padding:0.75rem 1rem;background:#fef2f2;border:1px solid #fecaca;border-radius:0.75rem;">
+                                <p style="font-size:0.75rem;font-weight:700;color:#dc2626;">@errorMessage</p>
+                            </div>
+                        }
+                    </div>
+
+                    <div style="margin-top:1.5rem;padding:1.5rem;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:1.5rem;">
+                        <div style="display:flex;align-items:center;gap:0.75rem;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                            <div>
+                                <p style="font-size:0.75rem;font-weight:900;color:#15803d;">Secure Payment via CommercePay</p>
+                                <p style="font-size:0.625rem;color:#4ade80;font-weight:600;">FPX, Credit Card, eWallet supported</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Order Summary -->
+                <div>
+                    <div style="background:white;border:1px solid #f1f5f9;border-radius:2rem;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.08);">
+                        <h3 style="font-size:0.625rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:1.5rem;">Booking Summary</h3>
+
+                        <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+                            @if (!string.IsNullOrEmpty(unit.PhotoUrl))
+                            {
+                                <img src="@unit.PhotoUrl" style="width:80px;height:80px;object-fit:cover;border-radius:1rem;" />
+                            }
+                            <div>
+                                <p style="font-size:0.875rem;font-weight:900;color:#0f172a;">@unit.UnitTitle</p>
+                                <p style="font-size:0.625rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.1em;">@unit.PropertyName, @unit.City</p>
+                            </div>
+                        </div>
+
+                        <div style="padding:1rem;background:#f8fafc;border-radius:1rem;margin-bottom:1.5rem;">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                                <div>
+                                    <p style="font-size:0.5rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Check-in</p>
+                                    <p style="font-size:0.75rem;font-weight:900;color:#0f172a;">@checkIn.ToString("dd MMM yyyy")</p>
+                                </div>
+                                <div>
+                                    <p style="font-size:0.5rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">Check-out</p>
+                                    <p style="font-size:0.75rem;font-weight:900;color:#0f172a;">@checkOut.ToString("dd MMM yyyy")</p>
+                                </div>
+                            </div>
+                            <div style="margin-top:0.75rem;">
+                                <p style="font-size:0.5rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.15em;">@nights Night@(nights > 1 ? "s" : "") &bull; @guests Guest@(guests > 1 ? "s" : "")</p>
+                            </div>
+                        </div>
+
+                        <div style="border-top:1px solid #f1f5f9;padding-top:1rem;margin-bottom:1.5rem;">
+                            <div style="display:flex;justify-content:space-between;padding:0.375rem 0;font-size:0.75rem;">
+                                <span style="color:#64748b;">MYR @unit.NightlyRate.ToString("N0") x @nights</span>
+                                <span style="font-weight:900;color:#0f172a;">MYR @roomTotal.ToString("N2")</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;padding:0.375rem 0;font-size:0.75rem;">
+                                <span style="color:#64748b;">Service fee (5%)</span>
+                                <span style="font-weight:900;color:#0f172a;">MYR @serviceFee.ToString("N2")</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;padding:0.375rem 0;font-size:0.75rem;">
+                                <span style="color:#64748b;">SST (8%)</span>
+                                <span style="font-weight:900;color:#0f172a;">MYR @sst.ToString("N2")</span>
+                            </div>
+                            <div style="border-top:2px solid #0f172a;margin-top:0.75rem;padding-top:0.75rem;display:flex;justify-content:space-between;">
+                                <span style="font-size:1rem;font-weight:900;color:#0f172a;">Total</span>
+                                <span style="font-size:1.5rem;font-weight:900;color:#0f172a;">MYR @grandTotal.ToString("N2")</span>
+                            </div>
+                        </div>
+
+                        <button @onclick="SubmitBooking"
+                                disabled="@isSubmitting"
+                                style="width:100%;padding:1.25rem;background:@(isSubmitting ? "#94a3b8" : "#0f172a");color:white;border:none;border-radius:1rem;font-size:0.75rem;font-weight:900;text-transform:uppercase;letter-spacing:0.15em;cursor:@(isSubmitting ? "wait" : "pointer");transition:all 0.2s;">
+                            @if (isSubmitting)
+                            {
+                                <span>Processing...</span>
+                            }
+                            else
+                            {
+                                <span>Proceed to Payment</span>
+                            }
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public int UnitId { get; set; }
+    [Inject] private NavigationManager Nav { get; set; } = default!;
+    [Inject] private MarketplaceApiClient Api { get; set; } = default!;
+    [Inject] private IConfiguration Config { get; set; } = default!;
+
+    [SupplyParameterFromQuery] public string? CheckIn { get; set; }
+    [SupplyParameterFromQuery] public string? CheckOut { get; set; }
+    [SupplyParameterFromQuery] public int Guests { get; set; } = 2;
+
+    private MarketplaceAvailableUnitDto? unit;
+    private DateTime checkIn;
+    private DateTime checkOut;
+    private int guests;
+    private string guestName = "";
+    private string guestEmail = "";
+    private string? guestPhone;
+    private string? errorMessage;
+    private bool isSubmitting = false;
+
+    private int nights => Math.Max(0, (checkOut.Date - checkIn.Date).Days);
+    private decimal roomTotal => unit?.NightlyRate * nights ?? 0;
+    private decimal serviceFee => Math.Round(roomTotal * 0.05m, 2);
+    private decimal sst => Math.Round(roomTotal * 0.08m, 2);
+    private decimal grandTotal => roomTotal + serviceFee + sst;
+
+    private const bool USE_MOCK = false;
+
+    protected override void OnInitialized()
+    {
+        checkIn = DateTime.TryParse(CheckIn, out var ci) ? ci : DateTime.Today.AddDays(1);
+        checkOut = DateTime.TryParse(CheckOut, out var co) ? co : DateTime.Today.AddDays(2);
+        guests = Guests > 0 ? Guests : 2;
+
+        unit = MockData.GetMockUnits().FirstOrDefault(u => u.UnitId == UnitId);
+    }
+
+    private async Task SubmitBooking()
+    {
+        errorMessage = null;
+
+        if (string.IsNullOrWhiteSpace(guestName))
+        { errorMessage = "Please enter your full name."; return; }
+        if (string.IsNullOrWhiteSpace(guestEmail) || !guestEmail.Contains("@"))
+        { errorMessage = "Please enter a valid email address."; return; }
+
+        isSubmitting = true;
+
+        if (USE_MOCK)
+        {
+            // Demo: simulate payment redirect
+            await Task.Delay(1500);
+            Nav.NavigateTo($"/payment-result?status=success&bookingNo=THA-{DateTime.Now:yyyyMMdd}-DEMO&unitTitle={Uri.EscapeDataString(unit?.UnitTitle ?? "")}&total={grandTotal:F2}");
+            return;
+        }
+
+        // Real API flow
+        try
+        {
+            var publicId = Config["CompanyPublicId"] ?? "";
+            Api.SetPublicId(publicId);
+            Api.SetApiKey(Config["ApiKey"] ?? "");
+
+            var result = await Api.CheckoutAsync(new MarketplaceCheckoutRequest
+            {
+                UnitId = UnitId,
+                CheckInDate = checkIn,
+                CheckOutDate = checkOut,
+                Adults = guests,
+                GuestName = guestName,
+                Email = guestEmail,
+                Phone = guestPhone,
+                Origin = Nav.BaseUri.TrimEnd('/')
+            });
+
+            if (result != null && !string.IsNullOrEmpty(result.PaymentUrl))
+            {
+                Nav.NavigateTo(result.PaymentUrl, true);
+            }
+            else
+            {
+                errorMessage = "Failed to create booking. Please try again.";
+            }
+        }
+        catch
+        {
+            errorMessage = "Connection error. Please try again.";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+}

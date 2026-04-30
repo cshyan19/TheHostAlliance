@@ -40,6 +40,7 @@ public class MarketplaceCheckoutRequest
     public string GuestName { get; set; } = "";
     public string Email { get; set; } = "";
     public string? Phone { get; set; }
+    public string? Origin { get; set; }
 }
 
 // ===== Checkout Response =====
