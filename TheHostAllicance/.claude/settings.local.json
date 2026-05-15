@@ -5,7 +5,30 @@
       "Bash(dotnet run:*)",
       "Bash(curl:*)",
       "Bash(taskkill //F //IM \"dotnet.exe\")",
-      "Bash(netstat -ano)"
+      "Bash(netstat -ano)",
+      "Bash(find:*)",
+      "Bash(xargs grep:*)",
+      "Bash(grep -v \"//\")",
+      "Bash(cat ./Models/*.cs)",
+      "Bash(xargs cat:*)",
+      "Bash(dotnet restore:*)",
+      "Bash(grep -h \"@page\" \"C:/Users/DLM/source/repos/SEdgeOS-13-current/SEdegeOS/Components/Pages/Admin\"/*.razor)",
+      "Bash(wc -l Services/Alliance/*.cs)",
+      "Bash(grep -n \"AllianceDashboardStats\\\\|AllianceListItem\\\\|AllianceDetailDto\\\\|AlliancePricingSummary\\\\|AllianceTransactionDetail\\\\|AllianceStatementSummary\" Services/Alliance/*.cs)",
+      "Bash(sqlcmd -S tcp:sedgeos-sql-sg.database.windows.net,1433 -U userseos96 -P 'DadIui!hV9n25b$g96' -d SEdgeOS-DB -Q 'SELECT TOP 5 Id, Name, PublicId, AlliancePartnerId, IsActive FROM Companies ORDER BY Id' -s '|' -W)",
+      "Bash(sqlcmd -S tcp:sedgeos-sql-sg.database.windows.net,1433 -U userseos96 -P 'DadIui!hV9n25b$g96' -d SEdgeOS-DB -Q 'SELECT ha.Id, ha.MainHostCompanyId, ha.CoHostCompanyId, ha.Status, COUNT\\(aua.Id\\) as AssignedUnits FROM HostAlliances ha LEFT JOIN AllianceUnitAssignments aua ON aua.AllianceId = ha.Id AND aua.IsActive = 1 GROUP BY ha.Id, ha.MainHostCompanyId, ha.CoHostCompanyId, ha.Status' -s '|' -W)",
+      "Bash(sqlcmd:*)",
+      "Bash(python3 -m json.tool)",
+      "Bash(taskkill //F //PID 33160)",
+      "Bash(taskkill //F //IM \"TheHostAllicance.exe\")",
+      "Bash(taskkill //F //PID 32152)",
+      "Bash(taskkill //F //IM \"ChannexPMS.exe\")",
+      "Bash(grep -E \"\\\\.\\(cs|razor\\)$\")",
+      "Bash(taskkill //F //PID 12284)",
+      "Bash(dotnet ef:*)",
+      "Bash(findstr /N \"collapsed\\\\|Collapsed\\\\|isExpanded\\\\|collapse\\\\|expand\" \"C:/Users/DLM/OneDrive/Desktop/CloudeAi/ChannexPMS-v15/SEdgeOS/Components/Pages/Calendar/MultiCalendar.razor\")",
+      "Bash(findstr /N \"HashSet\\\\|Dictionary\\\\|foreach\" \"C:/Users/DLM/OneDrive/Desktop/CloudeAi/ChannexPMS-v15/SEdgeOS/Components/Pages/Calendar/MultiCalendar.razor\")",
+      "WebFetch(domain:claude.ai)"
     ]
   }
 }

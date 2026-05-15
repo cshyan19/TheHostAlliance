@@ -29,6 +29,7 @@
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+body.is-scrolled .ota-nav,
 .ota-nav--scrolled {
     padding: 1rem 0;
     backdrop-filter: blur(20px);
